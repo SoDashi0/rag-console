@@ -72,6 +72,30 @@ export interface AutoIndexSettings {
   debounceMs: number;
 }
 
+/**
+ * Умная отсечка: отбрасываем куски, которые заметно слабее лучшего результата.
+ * Работает поверх обычного порога minScore.
+ */
+export interface SmartCutoffSettings {
+  enabled: boolean;
+  /** Куски ниже этой доли от лучшего score отбрасываются (0..1). */
+  relativeRatio: number;
+  /** И куски, отставшие от лучшего больше чем на эту величину score (0..1). */
+  absoluteGap: number;
+}
+
+/**
+ * Настройки выдачи поиска. Действуют и на вкладку «Поиск», и на MCP-инструмент
+ * rag_search в opencode: что не прошло отсечку, в модель не попадёт.
+ */
+export interface RetrievalSettings {
+  /** Максимум кусков в выдаче (1..100). */
+  limit: number;
+  /** Абсолютный минимум cosine-score (0..1), по умолчанию 0.3. */
+  minScore: number;
+  smartCutoff: SmartCutoffSettings;
+}
+
 /** Вся конфигурация приложения. Хранится в data/config.json. */
 export interface AppConfig {
   qdrant: {
@@ -96,6 +120,8 @@ export interface AppConfig {
   opencodeCleanup: OpenCodeCleanupSettings;
   /** Автоиндексация по изменениям в папках-источниках. */
   autoIndex: AutoIndexSettings;
+  /** Порог и лимиты выдачи поиска (влияют на opencode через MCP). */
+  retrieval: RetrievalSettings;
 }
 
 /** Одна порция текста, готовая к эмбеддингу и загрузке в Qdrant. */

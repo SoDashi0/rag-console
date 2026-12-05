@@ -56,6 +56,12 @@ export function defaultConfig(): AppConfig {
     // По умолчанию автоиндексация выключена: она заметна только когда её
     // осознанно включат на вкладке «Авто».
     autoIndex: { enabled: false, debounceMs: 3000 },
+    // Настройки выдачи: действуют и на вкладку «Поиск», и на MCP в opencode.
+    retrieval: {
+      limit: 6,
+      minScore: 0.3,
+      smartCutoff: { enabled: false, relativeRatio: 0.7, absoluteGap: 0.1 },
+    },
   };
 }
 
@@ -86,6 +92,11 @@ export async function loadConfig(): Promise<AppConfig> {
           : def.opencodeCleanup.paths,
       },
       autoIndex: { ...def.autoIndex, ...parsed.autoIndex },
+      retrieval: {
+        ...def.retrieval,
+        ...parsed.retrieval,
+        smartCutoff: { ...def.retrieval.smartCutoff, ...parsed.retrieval?.smartCutoff },
+      },
     };
   } catch {
     return defaultConfig();
@@ -135,6 +146,11 @@ export function mergeConfig(
         : current.opencodeCleanup.paths,
     },
     autoIndex: { ...current.autoIndex, ...patch.autoIndex },
+    retrieval: {
+      ...current.retrieval,
+      ...patch.retrieval,
+      smartCutoff: { ...current.retrieval.smartCutoff, ...patch.retrieval?.smartCutoff },
+    },
   };
   // Обработка ключа: undefined = «не трогать», строка = «записать».
   if (patch.apiKeyUpdate !== undefined) {

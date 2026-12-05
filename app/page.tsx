@@ -123,7 +123,7 @@ export default function Home() {
         <IndexingTab status={status} collection={collection} reloadStatus={reloadStatus} />
       )}
       {tab === "auto" && <AutoIndexTab config={config} reload={reload} />}
-      {tab === "search" && <SearchTab config={config} />}
+      {tab === "search" && <SearchTab config={config} reload={reload} />}
       {tab === "settings" && <SettingsTab config={config} collection={collection} reload={reload} />}
     </div>
   );

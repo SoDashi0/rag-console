@@ -68,12 +68,27 @@ server.tool(
     source: z.string().optional().describe("Фильтр: искать только в файлах источника, чей путь содержит эту подстроку"),
   },
   async ({ query, limit, source }) => {
-    const params = new URLSearchParams({ q: query, limit: String(limit ?? 6) });
+    // limit шлём только если агент его явно указал: иначе /api/search применит
+    // настройки из RAG Console (максимум кусков, порог, умную отсечку).
+    const params = new URLSearchParams({ q: query });
+    if (limit !== undefined) params.set("limit", String(limit));
     if (source) params.set("source", source);
     const data = await callApi(`/api/search?${params.toString()}`);
 
     if (!data.results.length) {
-      return { content: [{ type: "text", text: `По запросу «${query}» ничего не найдено.` }] };
+      // Показываем веса: агенту полезно понимать, что база ответила, но не прошла порог.
+      const details =
+        typeof data.maxScore === "number"
+          ? ` Лучший вес ${data.maxScore.toFixed(3)}, отсечка ${Number(data.cutoff ?? 0).toFixed(3)}.`
+          : "";
+      return {
+        content: [
+          {
+            type: "text",
+            text: `По запросу «${query}» ничего не найдено.${details} Попробуй переформулировать или проверь настройки выдачи в RAG Console.`,
+          },
+        ],
+      };
     }
 
     // Формат ответа: агенту удобнее markdown с путями и score.

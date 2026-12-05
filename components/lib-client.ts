@@ -34,6 +34,11 @@ export interface ConfigResponse {
   }[];
   opencodeCleanup: { enabled: boolean; paths: string[] };
   autoIndex: { enabled: boolean; debounceMs: number };
+  retrieval: {
+    limit: number;
+    minScore: number;
+    smartCutoff: { enabled: boolean; relativeRatio: number; absoluteGap: number };
+  };
   apiKeySet: boolean;
 }
 
@@ -84,6 +89,12 @@ export interface StatusResponse {
 export interface SearchResponse {
   query: string;
   dim: number;
+  /** Лучший вес среди кандидатов (до отсечки) — видно, насколько запрос вообще попал. */
+  maxScore: number;
+  /** Эффективная отсечка, которая применилась к выдаче. */
+  cutoff: number;
+  /** Сколько кандидатов отсеялось. */
+  dropped: number;
   results: {
     score: number;
     text: string;
