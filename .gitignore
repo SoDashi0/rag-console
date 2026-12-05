@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+data/config.json
+data/manifest.json
+data/collection-meta.json
+*.log
+.DS_Store
