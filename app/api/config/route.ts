@@ -6,6 +6,7 @@
 
 import { NextResponse } from "next/server";
 import { loadConfig, saveConfig, mergeConfig, maskConfig } from "@/lib/config";
+import { syncAutoIndex } from "@/lib/watcher";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +20,7 @@ export async function PUT(req: Request) {
   const current = await loadConfig();
   const next = mergeConfig(current, patch);
   await saveConfig(next);
+  // Вотчер перезапускаем под новый конфиг (включён/выключен, другие папки, пауза).
+  await syncAutoIndex(next);
   return NextResponse.json(maskConfig(next));
 }

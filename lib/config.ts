@@ -53,6 +53,9 @@ export function defaultConfig(): AppConfig {
         "C:\\Users\\batur\\Documents\\Проект по умолчанию\\.opencode\\rag_db",
       ],
     },
+    // По умолчанию автоиндексация выключена: она заметна только когда её
+    // осознанно включат на вкладке «Авто».
+    autoIndex: { enabled: false, debounceMs: 3000 },
   };
 }
 
@@ -82,6 +85,7 @@ export async function loadConfig(): Promise<AppConfig> {
           ? parsed.opencodeCleanup.paths
           : def.opencodeCleanup.paths,
       },
+      autoIndex: { ...def.autoIndex, ...parsed.autoIndex },
     };
   } catch {
     return defaultConfig();
@@ -130,6 +134,7 @@ export function mergeConfig(
         ? patch.opencodeCleanup.paths
         : current.opencodeCleanup.paths,
     },
+    autoIndex: { ...current.autoIndex, ...patch.autoIndex },
   };
   // Обработка ключа: undefined = «не трогать», строка = «записать».
   if (patch.apiKeyUpdate !== undefined) {

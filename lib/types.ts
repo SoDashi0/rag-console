@@ -60,6 +60,18 @@ export interface OpenCodeCleanupSettings {
   paths: string[];
 }
 
+/**
+ * Настройки автоиндексации: серверный вотчер следит за папками-источниками
+ * и сам запускает инкрементальную индексацию после изменений.
+ * Работает, пока запущено приложение.
+ */
+export interface AutoIndexSettings {
+  /** Включено ли авто-слежение (тумблер на вкладке «Авто»). */
+  enabled: boolean;
+  /** Пауза после последнего изменения файла перед запуском, мс. */
+  debounceMs: number;
+}
+
 /** Вся конфигурация приложения. Хранится в data/config.json. */
 export interface AppConfig {
   qdrant: {
@@ -82,6 +94,8 @@ export interface AppConfig {
   sources: SourceConfig[];
   /** Чистка кэша OpenCodeRAG при полной пересборке. */
   opencodeCleanup: OpenCodeCleanupSettings;
+  /** Автоиндексация по изменениям в папках-источниках. */
+  autoIndex: AutoIndexSettings;
 }
 
 /** Одна порция текста, готовая к эмбеддингу и загрузке в Qdrant. */

@@ -33,6 +33,7 @@ export interface ConfigResponse {
     excludeDirPrefixes: string[];
   }[];
   opencodeCleanup: { enabled: boolean; paths: string[] };
+  autoIndex: { enabled: boolean; debounceMs: number };
   apiKeySet: boolean;
 }
 

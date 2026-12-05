@@ -20,6 +20,7 @@ import { OverviewTab } from "@/components/tabs/OverviewTab";
 import { SourcesTab } from "@/components/tabs/SourcesTab";
 import { EmbeddingsTab } from "@/components/tabs/EmbeddingsTab";
 import { IndexingTab } from "@/components/tabs/IndexingTab";
+import { AutoIndexTab } from "@/components/tabs/AutoIndexTab";
 import { SearchTab } from "@/components/tabs/SearchTab";
 import { SettingsTab } from "@/components/tabs/SettingsTab";
 
@@ -28,6 +29,7 @@ const TABS = [
   { id: "sources", label: "Папки" },
   { id: "embeddings", label: "Эмбеддер" },
   { id: "indexing", label: "Индексация" },
+  { id: "auto", label: "Авто" },
   { id: "search", label: "Поиск" },
   { id: "settings", label: "Настройки" },
 ] as const;
@@ -120,6 +122,7 @@ export default function Home() {
       {tab === "indexing" && (
         <IndexingTab status={status} collection={collection} reloadStatus={reloadStatus} />
       )}
+      {tab === "auto" && <AutoIndexTab config={config} reload={reload} />}
       {tab === "search" && <SearchTab config={config} />}
       {tab === "settings" && <SettingsTab config={config} collection={collection} reload={reload} />}
     </div>
