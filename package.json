@@ -1,6 +1,6 @@
 {
   "name": "rag-console",
-  "version": "1.0.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Локальная консоль RAG: индексация папок в Qdrant с выбором эмбеддера (локальный Ollama или API-ключ) + веб-интерфейс + MCP-сервер для opencode.",
   "scripts": {

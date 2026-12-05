@@ -76,8 +76,8 @@ async function walkSource(source: AppConfig["sources"][number]): Promise<FoundFi
 
   await walk(source.path);
   return found.filter((file) => {
-    // Исключаем по префиксам ЛЮБОЙ части пути (как EXCLUDE_PREFIXES в convert.py),
-    // чтобы "vectfox"/"vf_" не попали в базу, даже если лежат глубоко.
+    // Исключаем по префиксам ЛЮБОЙ части пути,
+    // чтобы служебные папки не попали в базу, даже если лежат глубоко.
     const parts = file.rel.split("/");
     return !parts.some((part) =>
       source.excludeDirPrefixes.some((prefix) => part.toLowerCase().startsWith(prefix)),

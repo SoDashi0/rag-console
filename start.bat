@@ -58,9 +58,9 @@ if not errorlevel 1 (
   echo [3/6] Ollama: уже запущена
   goto :ollama_done
 )
-if exist "C:\Users\batur\AppData\Local\Programs\Ollama\ollama app.exe" (
+if exist "%LOCALAPPDATA%\Programs\Ollama\ollama app.exe" (
   echo [3/6] Ollama: запускаю...
-  start "" "C:\Users\batur\AppData\Local\Programs\Ollama\ollama app.exe"
+  start "" "%LOCALAPPDATA%\Programs\Ollama\ollama app.exe"
 ) else (
   echo [3/6] ВНИМАНИЕ: Ollama не запущена - при локальном эмбеддере поиск не заработает.
 )

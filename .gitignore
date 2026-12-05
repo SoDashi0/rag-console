@@ -6,3 +6,5 @@ data/manifest.json
 data/collection-meta.json
 *.log
 .DS_Store
+# Личные контекст-файлы (не публикуем)
+rag_console_vs_batnik*.txt

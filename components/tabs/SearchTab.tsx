@@ -127,7 +127,7 @@ export function SearchTab({ config, reload }: { config: ConfigResponse | null; r
           <div className="row">
             <input
               className="input"
-              placeholder="Например: кто такая хозяйка таверны?"
+              placeholder="Например: как настроить резервное копирование?"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && void search()}

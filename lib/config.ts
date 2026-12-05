@@ -27,7 +27,7 @@ export function defaultConfig(): AppConfig {
     qdrant: {
       url: "http://localhost:6333",
       apiKey: "",
-      collection: "tavern_lore",
+      collection: "rag_documents",
     },
     embedding: {
       provider: "ollama",
@@ -44,14 +44,11 @@ export function defaultConfig(): AppConfig {
     },
     chunking: { size: 1000, overlap: 100 },
     sources: [],
-    // Папки кэша OpenCodeRAG, которые чистил старый батник (шаг [3/6]).
-    // Пути можно поменять во вкладке «Настройки».
+    // Папки кэша OpenCodeRAG (если плагин используется): по умолчанию пусто,
+    // пути задаются во вкладке «Настройки».
     opencodeCleanup: {
       enabled: true,
-      paths: [
-        "C:\\Users\\batur\\Documents\\Проект по умолчанию\\.opencode\\wiki",
-        "C:\\Users\\batur\\Documents\\Проект по умолчанию\\.opencode\\rag_db",
-      ],
+      paths: [],
     },
     // По умолчанию автоиндексация выключена: она заметна только когда её
     // осознанно включат на вкладке «Авто».
@@ -191,9 +188,7 @@ export function normalizeSource(raw: Partial<SourceConfig>): SourceConfig | null
     id: raw.id || newSourceId(),
     path: raw.path,
     extensions: exts.length ? exts : [".txt", ".md", ".json", ".jsonl", ".docx", ".pdf"],
-    excludeDirPrefixes: (raw.excludeDirPrefixes ?? ["vectfox", "vf_"]).map((p) =>
-      p.toLowerCase(),
-    ),
+    excludeDirPrefixes: (raw.excludeDirPrefixes ?? []).map((p) => p.toLowerCase()),
   };
 }
 

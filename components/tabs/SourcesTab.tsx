@@ -2,7 +2,7 @@
 // components/tabs/SourcesTab.tsx — «Папки»: выбор того, что индексируем.
 // Каждая папка-источник хранит: путь, расширения, исключения.
 // По умолчанию — тот же набор форматов, что был в convert.py.
-// Исключения по префиксам унаследованы от твоего правила AGENTS.md (vectfox, vf_).
+// Исключения по префиксам имён (например, node_modules, .git) задаются на источник.
 // =============================================================================
 
 "use client";
@@ -52,7 +52,7 @@ export function SourcesTab({
         id: "src_" + Math.random().toString(36).slice(2, 10),
         path,
         extensions: [".txt", ".md", ".json", ".jsonl", ".docx", ".pdf"],
-        excludeDirPrefixes: ["vectfox", "vf_"],
+        excludeDirPrefixes: [],
       },
     ]);
   }
@@ -122,7 +122,7 @@ export function SourcesTab({
                 }}
                 onBlur={() => void saveSources(config.sources)}
               />
-              <div className="hint">Правило AGENTS.md: vectfox, vf_ — не индексировать.</div>
+              <div className="hint">Например: node_modules, .git, tmp — такие папки и файлы пропускаются.</div>
             </div>
           </div>
         </div>
