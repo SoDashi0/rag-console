@@ -169,7 +169,7 @@ export function normalizeSource(raw: Partial<SourceConfig>): SourceConfig | null
   return {
     id: raw.id || newSourceId(),
     path: raw.path,
-    extensions: exts.length ? exts : [".txt", ".md", ".json", ".jsonl", ".docx"],
+    extensions: exts.length ? exts : [".txt", ".md", ".json", ".jsonl", ".docx", ".pdf"],
     excludeDirPrefixes: (raw.excludeDirPrefixes ?? ["vectfox", "vf_"]).map((p) =>
       p.toLowerCase(),
     ),

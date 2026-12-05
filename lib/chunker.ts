@@ -2,7 +2,7 @@
 // lib/chunker.ts — чтение файлов и нарезка на куски.
 //
 // Это эволюция твоего convert.py, перенесённая в Node:
-//   - те же форматы: .txt .md .json .jsonl .docx
+//   - те же форматы: .txt .md .json .jsonl .docx (+ .pdf в 0.3)
 //   - тот же fallback кодировок: UTF-8 -> cp1251 (ло́ра с Windows любит cp1251)
 //   - тот же приём с JSON: парсим и вытаскиваем все строковые значения,
 //     а если не распарсилось — читаем файл как обычный текст
@@ -14,15 +14,18 @@
 //      куски получаются «о смысле», а не «по счётчику символов».
 //   2. .jsonl парсится построчно (каждая строка — отдельный JSON-объект).
 //   3. .docx читается mammoth'ом — он достаёт и таблицы (convert.py терял их).
+//   4. .pdf читается unpdf (pdf.js без нативной обвязки) — текст всех страниц.
+//      ВНИМАНИЕ: сканы-картинки без текстового слоя дадут пустоту (OCR нет).
 // =============================================================================
 
 import crypto from "crypto";
 import { promises as fs } from "fs";
 import mammoth from "mammoth";
+import { extractText, getDocumentProxy } from "unpdf";
 import { Chunk } from "./types";
 
-/** Дефолтный набор расширений — как в convert.py + json/jsonl. */
-export const DEFAULT_EXTENSIONS = [".txt", ".md", ".json", ".jsonl", ".docx"];
+/** Дефолтный набор расширений — как в convert.py + json/jsonl/pdf. */
+export const DEFAULT_EXTENSIONS = [".txt", ".md", ".json", ".jsonl", ".docx", ".pdf"];
 
 /** Максимальный размер читаемого файла (10 МБ) — защита от бинарного мусора. */
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -93,6 +96,17 @@ async function readDocx(raw: Buffer): Promise<string> {
   return result.value;
 }
 
+/**
+ * Чтение .pdf: pdf.js вытаскивает текстовый слой со всех страниц.
+ * mergePages: true -> один общий текст (дальше его режет обычное окно).
+ * Сканы-картинки без текстового слоя вернут пустую строку (OCR мы не делаем).
+ */
+async function readPdf(raw: Buffer): Promise<string> {
+  const pdf = await getDocumentProxy(new Uint8Array(raw));
+  const { text } = await extractText(pdf, { mergePages: true });
+  return text;
+}
+
 /** Главная функция чтения: возвращает текст файла в любом поддерживаемом формате. */
 export async function parseFileToText(abs: string): Promise<string> {
   const raw = await fs.readFile(abs);
@@ -104,6 +118,8 @@ export async function parseFileToText(abs: string): Promise<string> {
       return readJsonLike(raw, true);
     case ".docx":
       return readDocx(raw);
+    case ".pdf":
+      return readPdf(raw);
     default:
       return readTextBuffer(raw);
   }

@@ -51,7 +51,7 @@ export function SourcesTab({
       {
         id: "src_" + Math.random().toString(36).slice(2, 10),
         path,
-        extensions: [".txt", ".md", ".json", ".jsonl", ".docx"],
+        extensions: [".txt", ".md", ".json", ".jsonl", ".docx", ".pdf"],
         excludeDirPrefixes: ["vectfox", "vf_"],
       },
     ]);
